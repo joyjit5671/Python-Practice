@@ -1,0 +1,35 @@
+def avg_temp(user_input, n):
+    total = 0
+    for temp in user_input:
+        total += temp
+    avg = total / n
+    return avg
+
+#Getting the number of days the user wants analysis on
+no_of_days = int(input("Please enter the number of days involved "))
+no_of_days = int(input("Please enter the number of days involved "))
+
+while no_of_days == 0:
+    print("Calculation Impossible")
+    no_of_days = int(input("Please enter the number of days involved "))    
+
+#Creating the array of temps to send it to the avg_temp function
+days_temp = []
+for i in range (no_of_days):
+    temperature = float(input("Please enter the temperature of day " + str(i+1) ))
+    days_temp.append(temperature)
+
+#Calculating the average
+Average_temp = avg_temp(user_input = days_temp, n = no_of_days)
+
+print(f"The average temperature over {no_of_days} is {Average_temp}")
+
+#Finding the number of days having a temperature higher than the average value
+count_above_average = 0
+for i in days_temp:
+    if i > Average_temp:
+        count_above_average += 1
+
+print(f"The number of days having a temperature higher than the average temperature is {count_above_average}")
+
+
