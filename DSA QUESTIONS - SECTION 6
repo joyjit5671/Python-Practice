@@ -1,0 +1,220 @@
+"""Write a function to find the missing number in a given integer
+array of 1 to 100. The function takes to parameter the array
+and the number of elements that needs to be in array.
+For example if we want to find missing number from 1 to 6
+the second parameter will be 6."""
+
+def missing_number(arr, n):
+    for i in range(len(arr)):
+        if arr[i] != i + 1:
+            return i + 1
+
+    return n
+
+"""Question 2 --> Find Pairs
+Leetcode 1 --> Two Sum
+Two Sum — Problem Statement
+Given an integer array nums and an integer target, find two numbers in the array whose sum equals target.
+
+Return the indices of those two numbers.
+
+Example:
+Input:
+nums = [2, 7, 11, 15]
+target = 9
+
+Output:
+[0, 1]
+
+Because:
+nums[0] + nums[1] = 2 + 7 = 9
+
+Assumption: Each input has exactly one solution, and you cannot use the same element twice.
+"""
+
+def find_pairs(arr, target):
+    seen = {}
+
+    for i, num in enumerate(arr):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+#Time Complexity = O(n)
+
+"""Max Product of Two Integers
+Find the maximum product of two integers in an array where all elements are positive.
+
+Example
+
+arr = [1, 7, 3, 4, 9, 5] 
+max_product(arr) # Output: 63 (9*7)"""
+
+def max_product(arr):
+    # TODO
+    highest = arr[0]
+    for number in arr:
+        if number > highest:
+            highest = number
+    
+    second_highest = 0
+    for number in arr:
+        if number > second_highest and number < highest:
+            second_highest = number
+    return highest * second_highest
+
+
+"""Middle Function
+Write a function called middle that takes a list and returns a new list that contains all but the first and last elements.
+
+myList = [1, 2, 3, 4]
+middle(myList)  # [2,3]"""
+def middle(lst):
+    # TODO
+    new_list = lst.copy()
+    del new_list[0]
+    n = len(new_list)
+    del new_list[n-1]
+    return new_list
+
+"""D Lists
+Given 2D list calculate the sum of diagonal elements.
+
+Example
+
+myList2D= [[1,2,3],[4,5,6],[7,8,9]] 
+ 
+diagonal_sum(myList2D) # 15"""
+
+def diagonal_sum(matrix):
+    #TODO
+    req_sum = 0
+    for i in range (len(matrix)):
+        req_sum += matrix[i][i]
+    return req_sum
+
+myList2D = [[1,2,3],[4,5,6],[7,8,9]] 
+ 
+result = diagonal_sum(myList2D)
+result
+
+
+"""Best Score
+Given a list, write a function to get first, second best scores from the list.
+
+List may contain duplicates.
+
+Example
+
+myList = [84,85,86,87,85,90,85,83,23,45,84,1,2,0]
+first_second(myList) # 90 87"""
+
+def first_second(my_list):
+    #TODO
+    highest = my_list[0]
+    second_highest = 0
+    for marks in my_list:
+        if marks > highest:
+            highest = marks
+    for marks in my_list:
+        if second_highest < marks and marks < highest:
+            second_highest = marks
+    return highest, second_highest
+
+
+myList = [84,85,86,87,85,90,85,83,23,45,84,1,2,0]
+first_second(myList)
+
+"""Duplicate Number
+Write a function to remove the duplicate numbers on given integer array/list.
+
+Example
+
+remove_duplicates([1, 1, 2, 2, 3, 4, 5])
+Output : [1, 2, 3, 4, 5]"""
+
+def remove_duplicates(arr):
+    return list(set(arr))
+remove_duplicates([1, 1, 2, 2, 3, 4, 5])
+
+
+"""Write a function to find all pairs of an integer array whose sum is equal to a given number. Do not consider commutative pairs.
+
+Example
+
+pair_sum([2, 4, 3, 5, 6, -2, 4, 7, 8, 9],7)
+Output : ['2+5', '4+3', '3+4', '-2+9']
+
+
+Note:
+
+4+3 comes from second and third elements from the main list.
+
+3+4 comes from third and seventh elements from the main list."""
+
+def pair_sum(my_list, target):
+    result = []
+    for i in range (0, len(my_list)):
+        for j in range (i+1, len(my_list)):
+            if my_list[i] + my_list[j] == target:
+                pair = f"{my_list[i]}+{my_list[j]}"
+                result.append(pair)
+
+    return result
+
+pair_sum([2, 4, 3, 5, 6, -2, 4, 7, 8, 9],7)
+
+
+"""Given an integer array nums, return 
+true if any value appears at least twice in the array,
+ and return false if every element is distinct.
+
+Example :
+
+Input: nums = [1,2,3,1]
+Output: true
+Hint: Use sets"""
+
+def contains_duplicate(nums):
+    filtered_nums = set(nums)
+    if len(nums) == len(filtered_nums):
+        return False
+    else:
+        return True
+nums = [1,2,3,1]
+contains_duplicate(nums= nums)
+
+"""How to do Permutation?"""
+def check_permutation(list1, list2):
+    #TODO
+    list1.sort()
+    list2.sort()
+    if list1 == list2:
+        return True
+    else:
+        return False
+
+
+"""You have to rotate the image in-place, which means you have to modify the input 2D matrix directly.
+
+DO NOT allocate another 2D matrix and do the rotation.
+
+Example:
+
+
+Input: matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[7,4,1],[8,5,2],[9,6,3]]"""
+
+def rotate(matrix):
+    n = len(matrix)
+
+    # Transpose the matrix
+    for i in range(n):
+        for j in range(i, n):
+            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+
+    # Reverse each row
+    for row in matrix:
+        row.reverse()
+
+    return matrix
